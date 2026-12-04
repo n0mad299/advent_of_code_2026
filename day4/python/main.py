@@ -14,10 +14,22 @@ def is_valid(barcode: str, candidate: int) -> bool:
     
     return check(reduce(reducer, batched(barcode, candidate), [set() for _ in range(candidate)]))
 
+def is_valid_opt(barcode: str, candidate: int) -> bool:
+    acc = [set() for _ in range(candidate)]
+    for s in batched(barcode, candidate):
+        for st, curr in zip(acc, s):
+            if curr != '?':
+                st.add(curr)
+                if len(st) > 1:
+                    return False
+
+    return True
+
+
 def minimum_instructions(barcode: str) -> int:
     n = len(barcode)
     for i in range(1, n):
-        if is_valid(barcode, i):
+        if is_valid_opt(barcode, i):
             return i
     return n
 
